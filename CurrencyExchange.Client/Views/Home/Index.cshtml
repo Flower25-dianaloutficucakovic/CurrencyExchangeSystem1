@@ -1,0 +1,83 @@
+﻿@{
+    ViewData["Title"] = "Currency Exchange Desk";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container text-center mt-4">
+    <h1 class="text-primary">Currency Exchange Office Management System</h1>
+    <p class="text-muted">Academic Dashboard Framework - Solution: CurrencyExchangeSystem1</p>
+    <hr />
+
+    <div class="row text-start mt-4">
+        <div class="col-md-5">
+            <div class="card p-4 shadow-sm">
+                <h3 class="h5 text-secondary border-bottom pb-2">New Exchange Transaction</h3>
+
+                <div class="mb-3 mt-2">
+                    <label class="form-label fw-bold">Operation Type</label>
+                    <select id="txType" class="form-select">
+                        <option value="Buy">We BUY From Customer (2% Margin Deducted)</option>
+                        <option value="Sell">We SELL To Customer (2% Margin Added)</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Target Currency</label>
+                    <select id="targetCurrency" class="form-select">
+                        <option value="USD">USD - US Dollar (Base rate: 1.08)</option>
+                        <option value="GBP">GBP - British Pound (Base rate: 0.85)</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Amount to Exchange</label>
+                    <input type="number" id="txAmount" class="form-control" value="100" />
+                </div>
+
+                <button class="btn btn-primary w-100 fw-bold" onclick="calculateOnScreen()">Run Transaction Math</button>
+
+                <div class="alert alert-success mt-4 mb-0">
+                    <strong>Calculated Cost:</strong> <span id="calculatedOutput">0.00</span> Local Currency units
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card p-4 shadow-sm">
+                <h3 class="h5 text-secondary border-bottom pb-2">Office Pricing Spread & Analytical Metrics</h3>
+                <canvas id="rateSpreadChart" width="400" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Build an automated chart to document your system's capabilities
+    var ctx = document.getElementById('rateSpreadChart').getContext('2d');
+    new Chart(ctx, {
+    type: 'bar',
+    data: {
+    labels: ['USD Buy Rate (-2%)', 'USD Sell Rate (+2%)', 'GBP Buy Rate (-2%)', 'GBP Sell Rate (+2%)'],
+    datasets: [{
+    label: 'Current Operational Rate Structure',
+    data: [1.058, 1.101, 0.833, 0.867],
+    backgroundColor: ['#198754', '#dc3545', '#0d6efd', '#ffc107']
+    }]
+    }
+    });
+
+    // Emulates the WCF Math rules on-screen for direct testing
+    function calculateOnScreen() {
+    var amount = parseFloat(document.getElementById('txAmount').value);
+    var currency = document.getElementById('targetCurrency').value;
+    var type = document.getElementById('txType').value;
+
+    var base = (currency === "USD") ? 1.08 : 0.85;
+    var margin = base * 0.02;
+    var finalRate = (type === "Buy") ? (base - margin) : (base + margin);
+
+    var total = amount * finalRate;
+    document.getElementById('calculatedOutput').innerText = total.toFixed(2);
+    }
+</script> 

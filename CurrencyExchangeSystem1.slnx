@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="CurrencyExchange.Client/CurrencyExchange.Client.csproj" />
+  <Project Path="CurrencyExchange.Data/CurrencyExchange.Data.csproj">
+    <BuildDependency Project="CurrencyExchange.Client/CurrencyExchange.Client.csproj" />
+    <BuildDependency Project="CurrencyExchange.Service/CurrencyExchange.Service.csproj" />
+  </Project>
+  <Project Path="CurrencyExchange.Service/CurrencyExchange.Service.csproj" Id="a96a2ee4-7057-4695-a8b5-e7ad29a170b0" />
+</Solution>
